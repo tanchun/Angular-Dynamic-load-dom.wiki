@@ -41,3 +41,18 @@ js:
 controller:
 self.title =  'aaa';
 
+
+
+.directive('hymn', function() {
+   return {
+       restrict: 'E',
+       link: function(scope, element, attrs) {
+           scope.contentUrl = 'content/excerpts/hymn-' + attrs.ver + '.html';
+           attrs.$observe("ver",function(v){
+               scope.contentUrl = 'content/excerpts/hymn-' + v + '.html';
+           });
+       },
+       template: '<div ng-include="contentUrl"></div>'
+   }
+});
+
